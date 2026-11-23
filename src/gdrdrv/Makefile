@@ -48,6 +48,7 @@ else
 KVER ?= $(shell uname -r)
 MODULES_DIR := /lib/modules/$(KVER)
 KDIR := $(MODULES_DIR)/build
+export KDIR
 MODULE_SUBDIR ?= /kernel/drivers/misc/
 MODULE_DESTDIR := $(MODULES_DIR)/$(MODULE_SUBDIR)
 DEPMOD := /sbin/depmod
@@ -59,11 +60,11 @@ _NVIDIA_IS_OPENSOURCE := $(shell grep -r "MODULE_LICENSE" $(NVIDIA_SRC_DIR)/ | g
 export NVIDIA_IS_OPENSOURCE ?= $(_NVIDIA_IS_OPENSOURCE)
 
 CONF_SCRIPT_DIR ?= $(if $(wildcard $(PWD)/scripts),$(PWD)/scripts,$(PWD)/../../scripts)
-_HAVE_VM_FLAGS_SET := $(shell $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_VM_FLAGS_SET.sh -k $(KVER))
+_HAVE_VM_FLAGS_SET := $(shell KDIR="$(KDIR)" $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_VM_FLAGS_SET.sh -k $(KVER))
 export HAVE_VM_FLAGS_SET ?= $(_HAVE_VM_FLAGS_SET)
-_HAVE_PROC_OPS := $(shell $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_PROC_OPS.sh -k $(KVER))
+_HAVE_PROC_OPS := $(shell KDIR="$(KDIR)" $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_PROC_OPS.sh -k $(KVER))
 export HAVE_PROC_OPS ?= $(_HAVE_PROC_OPS)
-_HAVE_CLASS_CREATE_WITH_MODULE := $(shell $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_CLASS_CREATE_WITH_MODULE.sh -k $(KVER))
+_HAVE_CLASS_CREATE_WITH_MODULE := $(shell KDIR="$(KDIR)" $(CONF_SCRIPT_DIR)/test_gdrdrv_HAVE_CLASS_CREATE_WITH_MODULE.sh -k $(KVER))
 export HAVE_CLASS_CREATE_WITH_MODULE ?= $(_HAVE_CLASS_CREATE_WITH_MODULE)
 
 all: build

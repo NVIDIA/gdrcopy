@@ -34,7 +34,7 @@ if [ ${set_kver} -eq 0 ]; then
     kver="$(uname -r)"
 fi
 
-kdir="/lib/modules/${kver}/build"
+kdir="${KDIR:-/lib/modules/${kver}/build}"
 
 tmpfolder=$(mktemp --tmpdir -d gdrcopy.XXXXXXXXX) || exit 1
 
