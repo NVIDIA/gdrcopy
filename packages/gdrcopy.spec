@@ -176,6 +176,8 @@ install -d $RPM_BUILD_ROOT/usr/lib/udev/rules.d
 install -m 0644 $RPM_BUILD_DIR/%{name}-%{version}/udev/rules.d/70-gdrdrv.rules $RPM_BUILD_ROOT/usr/lib/udev/rules.d/70-gdrdrv.rules
 install -d $RPM_BUILD_ROOT/usr/lib/modprobe.d
 install -m 0644 $RPM_BUILD_DIR/%{name}-%{version}/modprobe.d/gdrdrv.conf $RPM_BUILD_ROOT/usr/lib/modprobe.d/gdrdrv.conf
+# Use the same modprobe options as the RPM scriptlets when loading gdrdrv at boot.
+sed -i '/^install gdrdrv /s|/sbin/modprobe|%{MODPROBE}|' "$RPM_BUILD_ROOT/usr/lib/modprobe.d/gdrdrv.conf"
 install -d $RPM_BUILD_ROOT/usr/libexec/gdrcopy
 install -m 0755 $RPM_BUILD_DIR/%{name}-%{version}/scripts/gdrdrv_devnode.sh $RPM_BUILD_ROOT/usr/libexec/gdrcopy/gdrdrv_devnode.sh
 
